@@ -1,4 +1,4 @@
-﻿from System.IO import Directory, Path
+from System.IO import Directory, Path
 from System.Collections.Generic import *
 from System import *
 #Rotation constants
@@ -309,7 +309,8 @@ class Group(NamedObject):
   def __len__(self): return _api.GroupCount(self._id)
   def __getitem__(self, key):
     if key < 0 : key += len(self)
-    return Card(_api.GroupCard(self._id, key))
+    id = _api.GroupCard(self._id, key)
+    return Card(id) if id >= 0 else None
   def __iter__(self): return (Card(id) for id in _api.GroupCards(self._id))
   def __getslice__(self, i, j): return (Card(id) for id in _api.GroupCards(self._id)[i:j])
   def random(self):
